@@ -5,9 +5,17 @@ public class Main {
 	Scanner sc = new Scanner(System.in);
 	while (true) {
 		System.out.print("$ ");
-		String S = sc.next();
+		String S = sc.nextLine();
 		if (S.equals("exit")){return;}
-        	System.out.println(S+": command not found");
+		else{
+			String[] twoParts = S.split(" ", 2);
+			if (twoParts[0].equals("echo")) {
+				System.out.println(twoParts[1]);
+			}
+			else{
+				System.out.println(S+": command not found");
+			}
+		}
 	}
     }
 }
